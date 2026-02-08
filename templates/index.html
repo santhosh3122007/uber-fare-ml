@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Uber Fare Predictor</title>
+    <style>
+        body { font-family: Arial; background:#111; color:white; text-align:center; }
+        .box { margin-top:50px; padding:30px; background:#222; display:inline-block; border-radius:10px; }
+        input { padding:10px; margin:5px; width:250px; }
+        button { padding:10px 20px; background:#00ff99; border:none; cursor:pointer; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>🚕 Uber Fare Predictor</h1>
+        <form action="/predict" method="post">
+            <input name="pickup_longitude" placeholder="Pickup Longitude" required><br>
+            <input name="pickup_latitude" placeholder="Pickup Latitude" required><br>
+            <input name="dropoff_longitude" placeholder="Dropoff Longitude" required><br>
+            <input name="dropoff_latitude" placeholder="Dropoff Latitude" required><br>
+            <input name="passenger_count" placeholder="Passengers" required><br>
+            <button type="submit">Predict Fare</button>
+        </form>
+
+        {% if result %}
+        <h2>Predicted Fare: ${{ result }}</h2>
+        {% endif %}
+    </div>
+</body>
+</html>
